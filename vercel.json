@@ -1,14 +1,16 @@
-{
-  "installCommand": "npm install --omit=dev --no-audit --no-fund",
+{"installCommand": "npm install --omit=dev --no-audit --no-fund",
   "rewrites": [
     {
-      {
       "source": "/htmltomp4",
-      "destination": "https://thisisummam-htmltomp4-v2.vercel.app/htmltomp4"
+      "destination": "https://thisisummam-htmltomp4-v2.vercel.app/htmltomp4/"
     },
     {
-      "source": "/htmltomp4/:path*",
-      "destination": "https://thisisummam-htmltomp4-v2.vercel.app/htmltomp4/:path*"
+      "source": "/htmltomp4/",
+      "destination": "https://thisisummam-htmltomp4-v2.vercel.app/htmltomp4/"
+    },
+    {
+      "source": "/htmltomp4/:path+",
+      "destination": "https://thisisummam-htmltomp4-v2.vercel.app/htmltomp4/:path+"
     },
     {
       "source": "/audioplaybackspeed",
