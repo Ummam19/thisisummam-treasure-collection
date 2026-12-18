@@ -397,7 +397,7 @@ export function TreasureCollection() {
 
         event.preventDefault();
         playSound("select");
-        window.open(currentUrl, "_blank", "noopener,noreferrer");
+        window.location.href = currentUrl;
       }
     };
     window.addEventListener("keydown", onKey);
@@ -549,12 +549,10 @@ export function TreasureCollection() {
                       className="card"
                       data-pos={look.pos}
                       href={href ?? undefined}
-                      target={look.pos === "center" && href ? "_blank" : undefined}
-                      rel={look.pos === "center" && href ? "noopener noreferrer" : undefined}
                       aria-current={look.pos === "center" ? "true" : undefined}
                       aria-hidden={look.pos === "center" ? undefined : true}
                       tabIndex={look.pos === "center" ? 0 : -1}
-                      aria-label={look.pos === "center" ? `Open ${site.name} in a new tab` : undefined}
+                      aria-label={look.pos === "center" ? `Open ${site.name}` : undefined}
                       style={{
                         ["--x" as string]: offset,
                         ["--s" as string]: look.scale,
