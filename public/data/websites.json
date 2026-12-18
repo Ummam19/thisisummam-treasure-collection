@@ -34,4 +34,11 @@
     "url": "https://tahsinsekawan6.vercel.app/",
     "icon": "https://tahsinsekawan6.vercel.app/favicon.svg"
   }
+  {
+    "id": "06",
+    "name": "HealthCalc - Kalkulator Kesehatan",
+    "description": "Menghitung angka BMR dan BMI untuk melihat kondisi kesehatan anda berdasarkan standar WHO.",
+    "url": "https://thisisummam-healthcalc.vercel.app/",
+    "icon": "https://thisisummam-healthcalc.vercel.app/favicon.svg"
+  }
 ]
