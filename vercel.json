@@ -27,7 +27,7 @@
 
     { "source": "/healthcalc/", "destination": "https://thisisummam-healthcalc.vercel.app/" },
     { "source": "/healthcalc/:path+", "destination": "https://thisisummam-healthcalc.vercel.app/:path+" },
-    { "source": "/tes-uas-prak-pemweb/", "destination": "https://tes-uas-prak-pemweb.vercel.app/" },
-    { "source": "/tes-uas-prak-pemweb/:path+", "destination": "https://tes-uas-prak-pemweb.vercel.app/:path+" }
+    { "source": "/portofolio/", "destination": "https://thisisummam-portofolio.vercel.app/" },
+    { "source": "/portofolio/:path+", "destination": "https://thisisummam-portofolio.vercel.app/:path+" }
   ]
 }
