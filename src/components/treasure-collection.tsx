@@ -182,46 +182,93 @@ export function TreasureCollection() {
     }
   }, []);
 
-useEffect(() => {
-  const keys = Object.keys(SOUND_FILES) as SoundKey[];
-  for (const key of keys) {
-    if (!audioRef.current[key]) {
-      const audio = new Audio(withBase(SOUND_FILES[key]));
-      audio.preload = "auto";
-      audioRef.current[key] = audio;
+  useEffect(() => {
+    const keys = Object.keys(SOUND_FILES) as SoundKey[];
+    for (const key of keys) {
+      if (!audioRef.current[key]) {
+        const audio = new Audio(withBase(SOUND_FILES[key]));
+        audio.preload = "auto";
+        audioRef.current[key] = audio;
+      }
     }
-  }
 
-  if (appearPlayedRef.current) return;
-  appearPlayedRef.current = true;
+    if (appearPlayedRef.current) return;
+    appearPlayedRef.current = true;
 
-  const playAppear = () => {
-    const appearAudio = audioRef.current.appear;
-    if (!appearAudio) return;
-    appearAudio.currentTime = 0;
-    void appearAudio.play().catch(() => {
-      /* diblokir oleh kebijakan autoplay browser */
-    });
-  };
+    const playAppear = () => {
+      const appearAudio = audioRef.current.appear;
+      if (!appearAudio) return;
+      appearAudio.currentTime = 0;
+      void appearAudio.play().catch(() => {
+        /* diblokir oleh kebijakan autoplay browser */
+      });
+    };
 
-  if (document.readyState === "complete") {
-    playAppear();
-  } else {
-    window.addEventListener("load", playAppear, { once: true });
-    return () => window.removeEventListener("load", playAppear);
-  }
-}, []);
-
-useEffect(() => {
-  const keys = Object.keys(SOUND_FILES) as SoundKey[];
-  for (const key of keys) {
-    if (!audioRef.current[key]) {
-      const audio = new Audio(withBase(SOUND_FILES[key]));
-      audio.preload = "auto";
-      audioRef.current[key] = audio;
+    if (document.readyState === "complete") {
+      playAppear();
+    } else {
+      window.addEventListener("load", playAppear, { once: true });
+      return () => window.removeEventListener("load", playAppear);
     }
-  }
-}, []);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadWebsites = async () => {
+      try {
+        const response = await fetch(withBase("data/websites.json"), { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Could not load websites.json (${response.status}).`);
+        }
+        const data: unknown = await response.json();
+        const parsed = parseWebsites(data);
+        if (cancelled) return;
+        setSites(parsed);
+        setSelected(0);
+        setError("");
+        setStatus(parsed.length === 0 ? "empty" : "ready");
+      } catch (err) {
+        if (cancelled) return;
+        setSites([]);
+        setError(err instanceof Error ? err.message : "Could not load websites.json.");
+        setStatus("error");
+      }
+    };
+
+    const loadSocials = async () => {
+      try {
+        const response = await fetch(withBase("data/social-links.json"), { cache: "no-store" });
+        if (!response.ok) {
+          if (!cancelled) setSocialNote("Social links are currently unavailable.");
+          return;
+        }
+        const data: unknown = await response.json();
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+          if (!cancelled) setSocialNote("Social links could not be read.");
+          return;
+        }
+        const record = data as Record<string, unknown>;
+        const mapped: SocialLink[] = SOCIAL_ORDER.map((item) => ({
+          ...item,
+          href: safeSocialHref(item.key, record[item.key]),
+        }));
+        if (!cancelled) {
+          setSocials(mapped);
+          setSocialNote("");
+        }
+      } catch {
+        if (!cancelled) setSocialNote("Social links are currently unavailable.");
+      }
+    };
+
+    void loadWebsites();
+    void loadSocials();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (status !== "ready" || sites.length === 0) return;
@@ -381,6 +428,7 @@ useEffect(() => {
     const onEnd = (event: TouchEvent) => {
       if (!tracking) return;
       tracking = false;
+      if (event.changedTouches.length === 0) return;
       const dx = event.changedTouches[0].clientX - startX;
       const wasHorizontal = horizontal;
       horizontal = null;
@@ -561,7 +609,9 @@ useEffect(() => {
               <span className="sr-only">{described.name}. </span>
               {described.description || "No description for this website yet."}
             </p>
-            {describedUrl ? <p className="host-line">{hostLabel(describedUrl)}</p> : (
+            {describedUrl ? (
+              <p className="host-line">{hostLabel(describedUrl)}</p>
+            ) : (
               <p className="host-line">Link unavailable</p>
             )}
           </div>
