@@ -1,0 +1,37 @@
+[
+  {
+    "id": "01",
+    "name": "Convert to MD",
+    "description": "Konversi dokumen, slide, spreadsheet, dan data jadi Markdown. Mendukung format PDF, DOC, DOCX, ODT, RTF, EPUB, PPT, PPTX, ODP, XLS, XLSX, ODS, CSV, JSON, XML, HTML, HTM, TXT, dan EML dengan output MD (markdown)",
+    "url": "https://thisisummam-convert2md.vercel.app/",
+    "icon": "https://thisisummam-convert2md.vercel.app/favicon.svg"
+  },
+  {
+    "id": "02",
+    "name": "Audio Playback Speed Changer",
+    "description": "Ubah kecepatan pemutaran audio. Mendukung format MP3, WAV,FLAC, OGG, M4A, AAC, OPUS. dan lainnya dengan output MP3",
+    "url": "https://thisisummam-audioplaybackspeedchanger.vercel.app/",
+    "icon": "https://thisisummam-audioplaybackspeedchanger.vercel.app/favicon.svg"
+  },
+  {
+    "id": "03",
+    "name": "HTML to MP4",
+    "description": "Konversi HTML to MP4 cukup di dalam browser. Mendukung format HTML dan HTM dengan output MP4",
+    "url": "https://thisisummam-htmltomp4-v2.vercel.app/",
+    "icon": "https://thisisummam-htmltomp4-v2.vercel.app/favicon.svg"
+  },
+  {
+    "id": "04",
+    "name": "JPG to (AVIF or SVG)",
+    "description": "Konversi gambar dengan format JPG menjadi format AVIF atau SVG.",
+    "url": "https://thisisummam-jpg2avifsvg.vercel.app/",
+    "icon": "https://thisisummam-jpg2avifsvg.vercel.app/favicon.svg"
+  },
+  {
+    "id": "05",
+    "name": "Presensi Tahsin Sekawan 6",
+    "description": "Berisi tabel presensi dan rekapitulasi tiap anggota tahsin sekawan 6.",
+    "url": "https://tahsinsekawan6.vercel.app/",
+    "icon": "https://tahsinsekawan6.vercel.app/favicon.svg"
+  }
+]
