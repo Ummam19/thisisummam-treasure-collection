@@ -111,7 +111,9 @@ function hostLabel(url: string): string {
   try {
     const parsed = new URL(url, "https://example.com");
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
-    return parsed.host.replace(/^www\./, "");
+    const host = parsed.host.replace(/^www\./, "");
+    const path = parsed.pathname === "/" ? "" : parsed.pathname.replace(/\/$/, "");
+    return `${host}${path}`;
   } catch {
     return "";
   }
