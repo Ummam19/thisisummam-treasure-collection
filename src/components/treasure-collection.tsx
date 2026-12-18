@@ -182,44 +182,35 @@ export function TreasureCollection() {
     }
   }, []);
 
-  useEffect(() => {
-    const keys = Object.keys(SOUND_FILES) as SoundKey[];
-    for (const key of keys) {
-      if (!audioRef.current[key]) {
-        const audio = new Audio(withBase(SOUND_FILES[key]));
-        audio.preload = "auto";
-        audioRef.current[key] = audio;
-      }
+useEffect(() => {
+  const keys = Object.keys(SOUND_FILES) as SoundKey[];
+  for (const key of keys) {
+    if (!audioRef.current[key]) {
+      const audio = new Audio(withBase(SOUND_FILES[key]));
+      audio.preload = "auto";
+      audioRef.current[key] = audio;
     }
+  }
 
-    if (appearPlayedRef.current) return;
-    appearPlayedRef.current = true;
+  if (appearPlayedRef.current) return;
+  appearPlayedRef.current = true;
 
+  const playAppear = () => {
     const appearAudio = audioRef.current.appear;
     if (!appearAudio) return;
+    appearAudio.currentTime = 0;
+    void appearAudio.play().catch(() => {
+      /* diblokir oleh kebijakan autoplay browser */
+    });
+  };
 
-    const unlockOnGesture = () => {
-      appearAudio.currentTime = 0;
-      void appearAudio.play().catch(() => {
-        /* ignore missing audio file */
-      });
-      window.removeEventListener("pointerdown", unlockOnGesture);
-      window.removeEventListener("keydown", unlockOnGesture);
-    };
-
-    const result = appearAudio.play();
-    if (result) {
-      void result.catch(() => {
-        window.addEventListener("pointerdown", unlockOnGesture, { once: true, passive: true });
-        window.addEventListener("keydown", unlockOnGesture, { once: true });
-      });
-    }
-
-    return () => {
-      window.removeEventListener("pointerdown", unlockOnGesture);
-      window.removeEventListener("keydown", unlockOnGesture);
-    };
-  }, []);
+  if (document.readyState === "complete") {
+    playAppear();
+  } else {
+    window.addEventListener("load", playAppear, { once: true });
+    return () => window.removeEventListener("load", playAppear);
+  }
+}, []);
 
   useEffect(() => {
     const controller = new AbortController();
