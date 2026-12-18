@@ -43,9 +43,9 @@
   },
   {
     "id": "07",
-    "name": "Portofolio thisisummam",
-    "description": "Klik di sini untuk melihat selengkap tentang saya",
-    "url": "https://thisisummam.vercel.app/portofolio",
+    "name": "Portofoli",
+    "description": "Selengkapnya tentang saya",
+    "url": "https://thisisummam.vercel.app/portofolio/",
     "icon": "https://thisisummam-portofolio.vercel.app/favicon.svg"
   }
 ]
