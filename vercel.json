@@ -1,7 +1,8 @@
 {
   "installCommand": "npm install --omit=dev --no-audit --no-fund",
   "redirects": [
-    { "source": "/healthcalc", "destination": "/healthcalc/", "permanent": false }
+    { "source": "/healthcalc", "destination": "/healthcalc/", "permanent": false },
+    { "source": "/tes-uas-prak-pemweb", "destination": "/tes-uas-prak-pemweb/", "permanent": false }
   ],
   "rewrites": [
     { "source": "/htmltomp4", "destination": "https://thisisummam-htmltomp4-v2.vercel.app/htmltomp4/" },
@@ -25,6 +26,8 @@
     { "source": "/tahsinsekawan6/:path+", "destination": "https://tahsinsekawan6.vercel.app/:path+" },
 
     { "source": "/healthcalc/", "destination": "https://thisisummam-healthcalc.vercel.app/" },
-    { "source": "/healthcalc/:path+", "destination": "https://thisisummam-healthcalc.vercel.app/:path+" }
+    { "source": "/healthcalc/:path+", "destination": "https://thisisummam-healthcalc.vercel.app/:path+" },
+    { "source": "/tes-uas-prak-pemweb/", "destination": "https://tes-uas-prak-pemweb.vercel.app/" },
+    { "source": "/tes-uas-prak-pemweb/:path+", "destination": "https://tes-uas-prak-pemweb.vercel.app/:path+" }
   ]
 }
