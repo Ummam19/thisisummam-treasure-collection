@@ -37,7 +37,7 @@
   {
     "id": "06",
     "name": "HealthCalc - Kalkulator Kesehatan",
-    "description": "Menghitung angka BMR dan BMI untuk melihat kondisi kesehatan anda berdasarkan standar WHO.",
+    "description": "Menghitung angka BMI dan BMR untuk melihat kondisi kesehatan Anda menggunakan rumus Mifflin–St Jeor.",
     "url": "https://thisisummam-healthcalc.vercel.app/",
     "icon": "https://thisisummam-healthcalc.vercel.app/favicon.svg"
   }
