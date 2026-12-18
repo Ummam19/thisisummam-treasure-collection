@@ -2,7 +2,7 @@
   "installCommand": "npm install --omit=dev --no-audit --no-fund",
   "redirects": [
     { "source": "/healthcalc", "destination": "/healthcalc/", "permanent": false },
-    { "source": "/tes-uas-prak-pemweb", "destination": "/tes-uas-prak-pemweb/", "permanent": false }
+    { "source": "/portofolio", "destination": "/portofolio/", "permanent": false }
   ],
   "rewrites": [
     { "source": "/htmltomp4", "destination": "https://thisisummam-htmltomp4-v2.vercel.app/htmltomp4/" },
