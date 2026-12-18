@@ -33,7 +33,7 @@
     "description": "Berisi tabel presensi dan rekapitulasi tiap anggota tahsin sekawan 6.",
     "url": "https://tahsinsekawan6.vercel.app/",
     "icon": "https://tahsinsekawan6.vercel.app/favicon.svg"
-  }
+  },
   {
     "id": "06",
     "name": "HealthCalc - Kalkulator Kesehatan",
