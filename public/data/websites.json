@@ -40,5 +40,12 @@
     "description": "Menghitung angka BMI dan BMR untuk melihat kondisi kesehatan Anda menggunakan rumus Mifflin–St Jeor.",
     "url": "https://thisisummam.vercel.app/healthcalc",
     "icon": "https://thisisummam-healthcalc.vercel.app/favicon.svg"
+  },
+  {
+    "id": "07",
+    "name": "Kalkulator Kas Masjid",
+    "description": "lorem ipsum dolor sit amet",
+    "url": "https://thisisummam.vercel.app/tes-uas-prak-pemweb",
+    "icon": "https://tes-uas-prak-pemweb.vercel.app/favicon.svg"
   }
 ]
