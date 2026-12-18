@@ -212,97 +212,16 @@ useEffect(() => {
   }
 }, []);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const load = async () => {
-      const [webResult, socialResult] = await Promise.allSettled([
-        fetch(withBase("data/websites.json"), { signal: controller.signal }),
-        fetch(withBase("data/social-links.json"), { signal: controller.signal }),
-      ]);
-
-      if (controller.signal.aborted) return;
-
-      if (webResult.status === "rejected") {
-        setStatus("error");
-        setError("The collection could not be loaded. Check data/websites.json and try again.");
-      } else if (!webResult.value.ok) {
-        setStatus("error");
-        setError(
-          webResult.value.status === 404
-            ? "data/websites.json is missing."
-            : "The collection could not be loaded. Check data/websites.json and try again.",
-        );
-      } else {
-        try {
-          const payload: unknown = await webResult.value.json();
-          const parsed = parseWebsites(payload);
-          if (parsed.length === 0) {
-            setSites([]);
-            setOffsets([]);
-            offsetsRef.current = [];
-            setStatus("empty");
-          } else {
-            const initial = initialOffsets(parsed.length, 0);
-            offsetsRef.current = initial;
-            prevSelectedRef.current = 0;
-            setSites(parsed);
-            setOffsets(initial);
-            setSelected(0);
-            setDescIndex(0);
-            setDescOn(true);
-            descReady.current = false;
-            setStatus("ready");
-          }
-        } catch (cause) {
-          setStatus("error");
-          setError(
-            cause instanceof SyntaxError
-              ? "websites.json is not valid JSON."
-              : cause instanceof Error
-                ? cause.message
-                : "websites.json could not be read.",
-          );
-        }
-      }
-
-      if (socialResult.status === "rejected" || (socialResult.status === "fulfilled" && !socialResult.value.ok)) {
-        setSocials(SOCIAL_ORDER.map((item) => ({ ...item, href: null })));
-        setSocialNote("Social links could not be loaded. Check data/social-links.json.");
-        return;
-      }
-
-      try {
-        const payload: unknown = await socialResult.value.json();
-        if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
-          throw new Error("social-links.json needs to be an object.");
-        }
-        const record = payload as Record<string, unknown>;
-        setSocials(
-          SOCIAL_ORDER.map((item) => ({
-            ...item,
-            href: safeSocialHref(item.key, record[item.key]),
-          })),
-        );
-        setSocialNote("");
-      } catch (cause) {
-        setSocials(SOCIAL_ORDER.map((item) => ({ ...item, href: null })));
-        setSocialNote(
-          cause instanceof SyntaxError
-            ? "social-links.json is not valid JSON."
-            : "Social links could not be read.",
-        );
-      }
-    };
-
-    void load().catch(() => {
-      if (!controller.signal.aborted) {
-        setStatus("error");
-        setError("The collection could not be loaded.");
-      }
-    });
-
-    return () => controller.abort();
-  }, []);
+useEffect(() => {
+  const keys = Object.keys(SOUND_FILES) as SoundKey[];
+  for (const key of keys) {
+    if (!audioRef.current[key]) {
+      const audio = new Audio(withBase(SOUND_FILES[key]));
+      audio.preload = "auto";
+      audioRef.current[key] = audio;
+    }
+  }
+}, []);
 
   useEffect(() => {
     if (status !== "ready" || sites.length === 0) return;
